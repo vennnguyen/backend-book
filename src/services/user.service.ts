@@ -1,12 +1,7 @@
-import userModel from "models/user.model";
+import { User } from "models/user.model";
 
-const getUserService = async () => {
-  const user = await userModel.find();
+const findUserById = async (userId: string) => {
+  const user = await User.findById(userId).select("-password");
   return user;
 };
-const getUserByIdService = async (id: string) => {
-  const user = await userModel.findById(id);
-
-  return user;
-};
-export { getUserService, getUserByIdService };
+export { findUserById };

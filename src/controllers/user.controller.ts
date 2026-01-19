@@ -1,5 +1,5 @@
 import { Request, Response } from "express";
-import userModel from "models/user.model";
+
 import { getUserByIdService, getUserService } from "services/user.service";
 
 const getUser = async (req: Request, res: Response) => {

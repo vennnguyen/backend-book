@@ -6,7 +6,8 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "dev": "nodemon",
-    "start:debug": "nodemon --inspect=9229 -e ts,tsx --exec node -r ts-node/register -r tsconfig-paths/register ./src/app.ts"
+    "start:debug": "nodemon --inspect=9229 -e ts,tsx --exec node -r ts-node/register -r tsconfig-paths/register ./src/app.ts",
+    "seed": "ts-node ./src/config/seed.ts"
   },
   "nodemonConfig": {
     "watch": [
@@ -28,6 +29,7 @@
     "ejs": "3.1.10",
     "express": "5.0.1",
     "express-session": "1.18.1",
+    "jsonwebtoken": "^9.0.3",
     "mongoose": "^9.1.4",
     "multer": "1.4.5-lts.1",
     "passport-local": "1.0.0",
@@ -36,9 +38,11 @@
   },
   "devDependencies": {
     "@types/bcrypt": "5.0.2",
+    "@types/cookie-parser": "^1.4.10",
     "@types/ejs": "3.1.5",
     "@types/express": "5.0.0",
     "@types/express-session": "1.18.1",
+    "@types/jsonwebtoken": "^9.0.10",
     "@types/multer": "1.4.12",
     "@types/node": "22.10.7",
     "@types/passport": "1.0.17",
