@@ -3,7 +3,7 @@ import { User } from "models/user.model";
 
 const isEmailExist = async (user: string) => {
   const email = await User.findOne({ username: user });
-  if (!email) return true;
+  if (email) return true;
   return false;
 };
 
@@ -40,4 +40,15 @@ const createSession = async (
 const deleteSession = async (refreshToken: string) => {
   return await Session.deleteOne({ refreshToken });
 };
-export { isEmailExist, createUser, findUser, createSession, deleteSession };
+
+const findSession = async (refreshToken: string) => {
+  return await Session.findOne({ refreshToken });
+};
+export {
+  isEmailExist,
+  createUser,
+  findUser,
+  createSession,
+  deleteSession,
+  findSession,
+};

@@ -15,6 +15,7 @@
          "routes/*": ["./src/routes/*"],
          "services/*": ["./src/services/*"],
  
-    }
+    },
+    "typeRoots": ["./src/types", "./node_modules/@types"]
   },
 }

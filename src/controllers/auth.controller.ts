@@ -7,6 +7,7 @@ import {
   createSession,
   createUser,
   deleteSession,
+  findSession,
   findUser,
   isEmailExist,
 } from "services/auth.service";
@@ -24,7 +25,7 @@ const signUpController = async (req: Request, res: Response) => {
     }
     //kiểm tra email tồn tại chưa
     const exits = await isEmailExist(email);
-    if (!exits) {
+    if (exits) {
       return res.status(403).json({ message: "Email đã tồn tại" });
     }
     //mã hóa password
@@ -107,4 +108,42 @@ const signOutController = async (req: Request, res: Response) => {
   return res.sendStatus(204);
 };
 
-export { signUpController, signInController, signOutController };
+const refreshTokenController = async (req: Request, res: Response) => {
+  try {
+    // lấy refresh token từ cookies
+    const token = req.cookies?.refreshToken;
+    if (!token) {
+      return res.status(401).json({ message: "Lỗi không có token" });
+    }
+    // so với refresh token trong db
+    const session = await findSession(token);
+    if (!session) {
+      return res
+        .status(403)
+        .json({ message: "Token không hợp lệ hoặc hết hạn" });
+    }
+    // kiểm tra hạn sd
+    if (session.expiresAt < new Date()) {
+      return res.status(403).json({ message: "Token hết hạn" });
+    }
+    //tạo access mới
+    const accessToken = jwt.sign(
+      { userId: session.userId },
+      process.env.ACCESS_TOKEN_SECRET,
+      {
+        expiresIn: ACCESS_TOKEN_TTL,
+      },
+    );
+    //trả về client
+    return res.status(200).json({ accessToken });
+  } catch (error) {
+    console.error("Lỗi khi gọi refresh token ", error);
+    return res.status(500).json({ message: "Lỗi hệ thống" });
+  }
+};
+export {
+  signUpController,
+  signInController,
+  signOutController,
+  refreshTokenController,
+};
