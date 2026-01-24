@@ -76,10 +76,15 @@ export const protectedRoute = (
     //xác nhận token hợp lệ
     jwt.verify(token, secret, async (err, decodeUser) => {
       if (err) {
-        console.error(err);
-        return res
-          .status(403)
-          .json({ message: "Token không đúng hoặc hết hạn" });
+        if (err.name === "TokenExpiredError") {
+          return res.status(401).json({
+            message: "ACCESS_TOKEN_EXPIRED",
+          });
+        }
+
+        return res.status(403).json({
+          message: "TOKEN_INVALID",
+        });
       }
       // tìm user
       const user = await findUserById(

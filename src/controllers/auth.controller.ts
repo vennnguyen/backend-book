@@ -12,8 +12,8 @@ import {
   isEmailExist,
 } from "services/auth.service";
 
-const ACCESS_TOKEN_TTL = "30m";
-const REFRESH_TOKEN_TTL = 14 * 24 * 60 * 60 * 100; // 14 ngày
+const ACCESS_TOKEN_TTL = "1d";
+const REFRESH_TOKEN_TTL = 365 * 24 * 60 * 60 * 1000; // 1 năm
 const signUpController = async (req: Request, res: Response) => {
   try {
     const { email, password, phone, lastName, firstName } = req.body;
